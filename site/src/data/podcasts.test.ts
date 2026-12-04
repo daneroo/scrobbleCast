@@ -7,6 +7,7 @@ import { fakeSavedCopies } from './fake-saved-copies'
 import type { EpisodeRecord, PodcastRecord } from '../schema/podcast'
 import { cacheTtlMs } from '../config'
 import { subscribeShownCopies } from './fetch'
+import { podcastArtwork } from './artwork'
 import { countPlayedSince, podcastFeeds } from './podcasts'
 
 const [syntax] = example.podcasts
@@ -279,24 +280,28 @@ test('an episode’s published date is ISO 8601, older records’ UTC time too, 
   expect(episodes.get('missing')?.published).toBe('')
 })
 
-test('an episode carries its audio URL, and its podcast’s title and artwork from the podcast feed', async () => {
-  const pictured = podcastRecord({ title: 'Pictured', thumbnail_url: 'https://example.com/art.png' })
-  const plain = podcastRecord({ title: 'Plain' })
+test('an episode carries its audio URL, its podcast’s title from the podcast feed, and its podcast’s artwork by uuid', async () => {
+  const titled = podcastRecord({ title: 'Titled' })
   const episodes = await episodesOf([
-    episodeRecord({ title: 'pictured', podcast_uuid: pictured.uuid, url: 'https://example.com/a.mp3' }),
-    episodeRecord({ title: 'plain', podcast_uuid: plain.uuid }),
-    episodeRecord({ title: 'orphan' }),
-  ], [pictured, plain])
-  expect(episodes.get('pictured')).toMatchObject({ url: 'https://example.com/a.mp3', podcastId: pictured.uuid, podcastTitle: 'Pictured', artwork: 'https://example.com/art.png' })
-  expect(episodes.get('plain')).toMatchObject({ podcastTitle: 'Plain', artwork: '' })
-  expect(episodes.get('orphan')).toMatchObject({ podcastTitle: '', artwork: '' })
+    episodeRecord({ title: 'titled', podcast_uuid: titled.uuid, url: 'https://example.com/a.mp3' }),
+    episodeRecord({ title: 'orphan', podcast_uuid: 'not-in-the-feed' }),
+  ], [titled])
+  expect(episodes.get('titled')).toMatchObject({ url: 'https://example.com/a.mp3', podcastId: titled.uuid, podcastTitle: 'Titled', artwork: podcastArtwork(titled.uuid) })
+  expect(episodes.get('orphan')).toMatchObject({ podcastTitle: '', artwork: podcastArtwork('not-in-the-feed') })
 })
 
 test('one episode found by uuid carries its podcast’s artwork too', async () => {
   const [played] = example.episodes
-  const { getEpisode } = podcastFeeds({ download: fakeHistory({ podcasts: [...example.podcasts, podcastRecord({ uuid: played.podcast_uuid, thumbnail_url: 'https://example.com/art.png' })], episodes: example.episodes }).download })
+  const { getEpisode } = podcastFeeds({ download: fakeHistory().download })
 
-  expect(await getEpisode(played.uuid)).toMatchObject({ status: 'finished', published: '2026-11-21T13:00:00Z', artwork: 'https://example.com/art.png' })
+  expect(await getEpisode(played.uuid)).toMatchObject({ status: 'finished', published: '2026-11-21T13:00:00Z', artwork: podcastArtwork(played.podcast_uuid) })
+})
+
+test('podcast artwork comes from the uuid, whatever `thumbnail_url` says', async () => {
+  const podcasts = [podcastRecord({ thumbnail_url: 'https://example.com/stale.png' }), podcastRecord()]
+  const { getPodcasts } = podcastFeeds({ download: fakeHistory({ podcasts, episodes: [] }).download })
+
+  expect((await getPodcasts()).data.map(({ thumbnail }) => thumbnail)).toEqual(podcasts.map(({ uuid }) => podcastArtwork(uuid)))
 })
 
 // The window

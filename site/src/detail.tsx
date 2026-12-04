@@ -39,8 +39,9 @@ export const detailHeading = 'flex items-start gap-4 sm:gap-8'
 export const byline = 'mt-3 text-xl text-accent'
 export const metadata = 'mt-2 mb-4 text-muted-foreground'
 export const description = 'mt-7 max-w-[72ch] leading-relaxed whitespace-pre-line'
-// The artwork's width beside the title.
+// The artwork's width beside the title, and the same widths for `sizes`.
 export const detailArtwork = 'w-16 sm:w-24 md:w-28'
+export const detailArtworkSizes = '(min-width: 768px) 112px, (min-width: 640px) 96px, 64px'
 
 export function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (

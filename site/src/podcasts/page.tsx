@@ -21,7 +21,7 @@ export const podcastsPage: PageDefinition<Podcast, ShownField<Podcast>> = {
     label: 'Podcast',
     cell: (podcast) => (
       <LeadCell
-        artwork={<Artwork src={podcast.thumbnail} className="w-10" />}
+        artwork={<Artwork {...podcast.thumbnail} sizes="40px" className="w-10" />}
         title={<Link to="/podcasts/$uuid" params={{ uuid: podcast.uuid }} className="font-semibold">{podcast.title}</Link>}
         byline={podcast.author || '—'}
       />

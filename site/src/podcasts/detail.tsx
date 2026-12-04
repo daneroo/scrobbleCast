@@ -1,5 +1,5 @@
 import type { Podcast } from '../data/podcasts'
-import { DetailPage, Found, byline, description, detailArtwork, detailHeading, metadata, usePageTitle } from '../detail'
+import { DetailPage, Found, byline, description, detailArtwork, detailArtworkSizes, detailHeading, metadata, usePageTitle } from '../detail'
 import { day } from '../format'
 import { Artwork, Heading } from '../ui'
 import { PodcastEpisodesLink } from './episodes-link'
@@ -17,7 +17,7 @@ function PodcastInfo({ podcast }: { podcast: Podcast }) {
   return (
     <>
       <div className={detailHeading}>
-        <Artwork src={podcast.thumbnail} className={detailArtwork} />
+        <Artwork {...podcast.thumbnail} sizes={detailArtworkSizes} className={detailArtwork} />
         <div>
           <Heading>{podcast.title}</Heading>
           {podcast.author && <p className={byline}>{podcast.author}</p>}

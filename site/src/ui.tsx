@@ -70,8 +70,15 @@ export const control = 'min-h-11 w-full rounded-md border border-input bg-field 
 
 // A record's artwork: a square image (`ratio="2/3"` for a book cover), or
 // the app icon when there is none or it fails to load. `className` sets its
-// width.
-export function Artwork({ src, ratio = 'square', className }: { src: string | undefined; ratio?: 'square' | '2/3'; className?: string }) {
+// width; with a `srcSet`, `sizes` tells the browser that width so it can pick
+// a file.
+export function Artwork({ src, srcSet, sizes, ratio = 'square', className }: {
+  src: string | undefined
+  srcSet?: string
+  sizes?: string
+  ratio?: 'square' | '2/3'
+  className?: string
+}) {
   return (
     <span
       className={classes(
@@ -81,16 +88,16 @@ export function Artwork({ src, ratio = 'square', className }: { src: string | un
       )}
     >
       {/* Keyed, so every new `src` (even one that failed before) gets a fresh try. */}
-      {src ? <ArtworkImage key={src} src={src} /> : <AppIcon />}
+      {src ? <ArtworkImage key={src} src={src} srcSet={srcSet} sizes={sizes} /> : <AppIcon />}
     </span>
   )
 }
 
 // One image, or the app icon once it fails to load.
-function ArtworkImage({ src }: { src: string }) {
+function ArtworkImage({ src, srcSet, sizes }: { src: string; srcSet?: string; sizes?: string }) {
   const [failed, setFailed] = useState(false)
   if (failed) return <AppIcon />
-  return <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="size-full object-contain" onError={() => setFailed(true)} />
+  return <img src={src} srcSet={srcSet} sizes={sizes} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="size-full object-contain" onError={() => setFailed(true)} />
 }
 
 function AppIcon() {

@@ -12,8 +12,8 @@ export const PodcastRecord = z.looseObject({
   // null on 1 of 413
   author: z.string().nullable(),
   description: z.string(),
-  // missing on 250 of 413, null on 1
-  thumbnail_url: z.string().nullable().optional(),
+  // Not checked: `thumbnail_url` (on 163 of 413, stale since 2018) is ignored;
+  // artwork comes from the uuid, see `podcastArtwork`.
   // One null URL and 103 missing subscription dates in the live catalog.
   url: z.string().nullable().optional(),
   dateAdded: z.string().optional(),

@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 import { historyUrl, user, windowDays, windowStepDays } from '../config'
+import { podcastArtwork, type ArtworkSource } from './artwork'
 import { notices as appNotices } from '../notices'
 import { EpisodeRecords, PodcastRecords, type EpisodeRecord, type PodcastRecord } from '../schema/podcast'
 import { loadFeed, loadJson, mapData, plainText, ready, shareFeed, type Feed, type FeedOptions, type FeedTime } from './fetch'
@@ -35,7 +36,7 @@ export interface Podcast {
   title: string
   author: string
   description: string
-  thumbnail: string
+  thumbnail: ArtworkSource
   firstSeen: string
   url?: string
   added?: string
@@ -62,7 +63,7 @@ function toPodcast(podcast: PodcastRecord): Podcast {
     title: podcast.title,
     author: podcast.author ?? '',
     description: plainText(podcast.description),
-    thumbnail: podcast.thumbnail_url ?? '',
+    thumbnail: podcastArtwork(podcast.uuid),
     firstSeen: podcast.meta.__firstSeen,
     url: podcastSiteUrl(podcast.url),
     added: isoTime(podcast.dateAdded) || undefined,
@@ -82,7 +83,8 @@ export interface Episode {
   // when the feed doesn't have it.
   podcastId: string
   podcastTitle: string
-  artwork: string
+  // Its podcast's, by `podcastId`: there even when the feed lacks the podcast.
+  artwork: ArtworkSource
   // The audio.
   url: string
   // ISO 8601; empty when unknown.
@@ -100,7 +102,7 @@ export interface Episode {
 
 // What an episode carries of its podcast, when the podcast feed has it.
 function ofPodcast(podcast: Podcast | undefined) {
-  return { podcastTitle: podcast?.title ?? '', artwork: podcast?.thumbnail ?? '' }
+  return { podcastTitle: podcast?.title ?? '' }
 }
 
 // ISO 8601: older records give "2018-12-12 16:17:39", taken as UTC.
@@ -125,6 +127,7 @@ function toEpisode(episode: EpisodeRecord, podcast?: Podcast): Episode {
     title: episode.title,
     podcastId: episode.podcast_uuid,
     ...ofPodcast(podcast),
+    artwork: podcastArtwork(episode.podcast_uuid),
     url: episode.url ?? '',
     published: isoTime(episode.published_at),
     duration,

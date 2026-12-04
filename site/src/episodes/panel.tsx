@@ -26,7 +26,7 @@ const facts = [
 
 export function EpisodePanel({ episode }: { episode: Episode }) {
   return (
-    <RowPanel artwork={<Artwork src={episode.artwork} className="w-16 self-start sm:w-32" />}>
+    <RowPanel artwork={<Artwork {...episode.artwork} sizes="(min-width: 640px) 128px, 64px" className="w-16 self-start sm:w-32" />}>
       <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-2 text-sm wrap-anywhere sm:grid-cols-3">
         {facts.map(([label, show]) => (
           <PanelFact key={label} label={label}>{show(episode)}</PanelFact>

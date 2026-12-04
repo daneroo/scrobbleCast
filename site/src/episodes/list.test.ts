@@ -1,4 +1,5 @@
 import { expect, test } from 'vite-plus/test'
+import { podcastArtwork } from '../data/artwork'
 import type { Episode } from '../data/podcasts'
 import { episodesList } from './list'
 
@@ -13,7 +14,7 @@ function episode(fields: Partial<Episode> = {}): Episode {
     title: `Episode ${id}`,
     podcastId: '34edb770-79ec-013a-d7bd-0acc26574db2',
     podcastTitle: 'Podcast',
-    artwork: '',
+    artwork: podcastArtwork('34edb770-79ec-013a-d7bd-0acc26574db2'),
     url: `https://example.com/${id}.mp3`,
     published: '2026-11-01T10:00:00Z',
     duration: 3600,

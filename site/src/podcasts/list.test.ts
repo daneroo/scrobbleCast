@@ -1,4 +1,5 @@
 import { expect, test } from 'vite-plus/test'
+import { podcastArtwork } from '../data/artwork'
 import type { Podcast } from '../data/podcasts'
 import { shortLines } from '../list/shown'
 import { podcastsList } from './list'
@@ -9,7 +10,7 @@ function podcast(fields: Partial<Podcast> = {}): Podcast {
     title: 'Podcast',
     author: '',
     description: '',
-    thumbnail: '',
+    thumbnail: podcastArtwork('podcast'),
     firstSeen: '2020-01-01T00:00:00Z',
     ...fields,
   }

@@ -6,7 +6,6 @@ Idea inbox, grouped by theme: snippets worth not forgetting, not yet worth an is
 
 Items for the web app in `site/`.
 
-- [ ] podcast-artwork — 251 of 413 podcasts have no `thumbnail_url` (none first seen since 2019; their records carry no image field, maybe a changed Pocket Casts shape), and ~⅓ of the older URLs are dead. Try `https://static.pocketcasts.com/discover/images/{130|280}/{uuid}.jpg` (undocumented, works); episodes inherit it.
 - [ ] home-screen-icon — iPad Safari's "Add to Home Screen" ignores the SVG favicon; add a 180×180 opaque `public/apple-touch-icon.png` plus its `<link rel="apple-touch-icon">` in `index.html` (the catch-all rewrite serves HTML for the default path), maybe a manifest.
 - [ ] book-field-references — use type-checked field references in Books, following Episodes and Podcasts. [#99](https://github.com/daneroo/scrobbleCast/issues/99)
 - [ ] layout — design sessions with `/prototype`: structurally different versions of a real page, switched with `?variant=`, one page per session, each on the `prototype/layout` branch (never merges).
